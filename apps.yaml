@@ -1,0 +1,36 @@
+# Draft list for the first run. Versions and image digests are pinned at run
+# time and recorded in data/<run>.json; nothing here should be treated as a
+# fixed version.
+apps:
+  - id: uptime-kuma
+    name: Uptime Kuma
+    image: louislam/uptime-kuma
+    depends_on: []
+  - id: miniflux
+    name: Miniflux
+    image: miniflux/miniflux
+    depends_on: [postgres]
+  - id: linkding
+    name: Linkding
+    image: sissbruecker/linkding
+    depends_on: []
+  - id: vaultwarden
+    name: Vaultwarden
+    image: vaultwarden/server
+    depends_on: []
+  - id: forgejo
+    name: Forgejo
+    image: codeberg.org/forgejo/forgejo
+    depends_on: [postgres]
+  - id: umami
+    name: Umami
+    image: ghcr.io/umami-software/umami
+    depends_on: [postgres]
+  - id: n8n
+    name: n8n
+    image: docker.n8n.io/n8nio/n8n
+    depends_on: [postgres]
+  - id: paperless-ngx
+    name: Paperless-ngx
+    image: ghcr.io/paperless-ngx/paperless-ngx
+    depends_on: [postgres, redis]
