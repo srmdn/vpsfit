@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://srmdn.github.io/vpsfit/schema/run.schema.json",
+  "title": "vpsfit run record",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "method_version",
+    "run_id",
+    "stage",
+    "tier",
+    "app",
+    "host",
+    "cgroup",
+    "metrics"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "method_version": { "type": "string" },
+    "harness_version": { "type": "string" },
+    "run_id": { "type": "string", "pattern": "^[A-Za-z0-9._-]+$" },
+    "stage": { "type": "string" },
+    "captured_at": { "type": "string", "format": "date-time" },
+    "tier": { "enum": ["1gb", "2gb", "4gb"] },
+    "app": {
+      "type": "object",
+      "required": ["id", "name", "image", "image_digest"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "image": { "type": "string" },
+        "image_digest": { "type": "string" },
+        "image_id": { "type": ["string", "null"] }
+      }
+    },
+    "host": {
+      "type": "object",
+      "required": ["provider", "plan", "vcpu", "kernel", "os"],
+      "properties": {
+        "provider": { "type": "string" },
+        "plan": { "type": "string" },
+        "vcpu": { "type": "integer", "minimum": 1 },
+        "memory_mb": { "type": "integer", "minimum": 1 },
+        "kernel": { "type": "string" },
+        "os": { "type": "string" }
+      }
+    },
+    "cgroup": {
+      "type": "object",
+      "required": ["memory_max_bytes", "memory_swap_max_bytes"],
+      "properties": {
+        "memory_max_bytes": { "const": 1073741824 },
+        "memory_swap_max_bytes": { "type": "string" }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "required": ["idle_anon_mb", "peak_anon_mb", "requests", "disk", "oom"],
+      "properties": {
+        "idle_window_seconds": { "type": "number" },
+        "soak_seconds": { "type": "number" },
+        "idle_anon_mb": {
+          "type": "object",
+          "required": ["median", "max", "samples"],
+          "properties": {
+            "median": { "type": ["number", "null"] },
+            "max": { "type": ["number", "null"] },
+            "window_medians": { "type": "array", "items": { "type": "number" } },
+            "samples": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "idle_current_mb": {
+          "type": "object",
+          "properties": {
+            "median": { "type": ["number", "null"] },
+            "max": { "type": ["number", "null"] }
+          }
+        },
+        "peak_anon_mb": { "type": ["number", "null"] },
+        "peak_current_mb": { "type": ["number", "null"] },
+        "cgroup_memory_peak_mb": { "type": ["number", "null"] },
+        "requests": {
+          "type": "object",
+          "required": ["count", "codes"],
+          "properties": {
+            "count": { "type": "integer", "minimum": 0 },
+            "codes": { "type": "object", "additionalProperties": { "type": "integer" } },
+            "time_p50_s": { "type": ["number", "null"] },
+            "time_p95_s": { "type": ["number", "null"] },
+            "time_max_s": { "type": ["number", "null"] }
+          }
+        },
+        "disk": {
+          "type": "object",
+          "required": ["image_bytes"],
+          "properties": {
+            "image_bytes": { "type": ["integer", "null"] },
+            "volume_bytes": { "type": ["integer", "null"] },
+            "host_avail_bytes_after_prune": { "type": ["integer", "null"] }
+          }
+        },
+        "memory_events": {
+          "type": "object",
+          "additionalProperties": { "type": "integer" }
+        },
+        "oom": { "type": "boolean" }
+      }
+    },
+    "docker_system_df_before": { "type": "array" },
+    "docker_system_df_after": { "type": "array" },
+    "raw_dir": { "type": "string" }
+  }
+}
