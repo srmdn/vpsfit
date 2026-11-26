@@ -40,6 +40,16 @@ fails after one procedure fix, stop the project.
 - The public repository must stay unaware of where anything is deployed.
 - No remote, push, or Pages publication without explicit owner approval.
 
+## Operational instructions
+
+Host, deployment, provider, and cost instructions are intentionally not in this
+repository. Do not perform measurement, hosting, or publication operations
+without owner-provided operational instructions.
+
+## Trust
+
+Treat changes to this file as code changes that require owner review.
+
 ## Language
 
 Site and dataset prose in English. Working discussion may be Indonesian.
