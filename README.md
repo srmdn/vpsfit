@@ -19,17 +19,28 @@ web/             (not written yet) static page that renders data/
 Nothing here is installed by readers. The harness only ever runs on a throwaway
 machine; the deliverable is the table and the dataset behind it.
 
-## Method (planned, not yet validated)
+## Method (calibrated 2026-11-26)
 
-- Fresh machine per run, no other workloads, swap off.
-- RAM read from cgroup memory counters per container, never from `free`.
-- Idle = steady state after 10 minutes. Peak = 100 sequential requests.
+- Fresh throwaway VPS per run, no other workloads, swap off, cgroup v2.
+- Container limited to `memory.max=1g` and `memory.swap.max=0`.
+- RAM read from cgroup counters: `memory.stat` anon as the RSS proxy, plus
+  `memory.current`; never from `free`.
+- Idle = steady state after a soak, sampled over five 60-second windows aligned
+  to the app's probe cycle. 20 minutes for Node apps, 10 for trivial ones.
+- Peak = 100 sequential requests, no keep-alive, no redirects.
+- Disk = image size, volume size after a WAL checkpoint, and `docker system df`
+  after pruning. Not a single `df` delta.
+- Apps are measured in a documented representative state (a fixture), not as an
+  empty container.
 - Image pull time recorded separately from install time.
 - OOM is a result, not an error.
 - Every number carries a date, an image digest, and a host profile.
 
 ## Status
 
-Pre-spike. The first task is to prove the instrument: measure one app twice in a
-1 GB cgroup and confirm the numbers agree. If they do not, this project stops
-before any harness is written.
+Instrument validated 2026-11-26. Two apps were measured twice under identical
+conditions: nginx (Stage A) within 0.6% and Uptime Kuma with ten monitors
+(Stage B) within 1.4% on the metrics above. The stop condition was not triggered.
+
+There is still no dataset, no harness, and no page. The next step is a scope
+decision, not a technical one.
