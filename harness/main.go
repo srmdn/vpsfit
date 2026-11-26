@@ -23,7 +23,7 @@ import (
 	"time"
 )
 
-const harnessVersion = "0.1.0"
+const harnessVersion = "0.2.0"
 
 //go:embed scripts
 var scriptsFS embed.FS
@@ -63,6 +63,18 @@ var apps = map[string]appSpec{
 		Fixture:   "nginx.sh",
 		Soak:      1 * time.Minute,
 		Idle:      1 * time.Minute,
+	},
+	// Version comes from the image tag: linkding has no version command.
+	"linkding": {
+		ID:        "linkding",
+		Name:      "Linkding",
+		Image:     "sissbruecker/linkding:1.47.0",
+		Port:      9090,
+		Container: "vpsfit-linkding",
+		Fixture:   "linkding.sh",
+		DataDir:   "/opt/vpsfit/data/linkding",
+		Soak:      5 * time.Minute,
+		Idle:      5 * time.Minute,
 	},
 }
 

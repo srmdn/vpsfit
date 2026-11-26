@@ -86,8 +86,16 @@ cat "$CG/memory.peak" > "$RUN_DIR/memory.peak" 2>/dev/null || echo 0 > "$RUN_DIR
 cat "$CG/memory.events" > "$RUN_DIR/memory.events" 2>/dev/null || true
 cp "$CG/memory.stat" "$RUN_DIR/memory.stat.final" 2>/dev/null || true
 
-if [ -n "$DATA_DIR" ] && [ -f "$DATA_DIR/kuma.db" ]; then
-  sqlite3 "$DATA_DIR/kuma.db" 'PRAGMA wal_checkpoint(TRUNCATE);' > "$RUN_DIR/wal-checkpoint.txt" 2>&1 || true
+# Volume is defined as the data directory after a checkpoint; cover every
+# known fixture database rather than only Uptime Kuma.
+if [ -n "$DATA_DIR" ]; then
+  : > "$RUN_DIR/wal-checkpoint.txt"
+  for db in kuma.db db.sqlite3; do
+    if [ -f "$DATA_DIR/$db" ]; then
+      echo "== $db" >> "$RUN_DIR/wal-checkpoint.txt"
+      sqlite3 "$DATA_DIR/$db" 'PRAGMA wal_checkpoint(TRUNCATE);' >> "$RUN_DIR/wal-checkpoint.txt" 2>&1 || true
+    fi
+  done
 fi
 if [ -n "$DATA_DIR" ] && [ -d "$DATA_DIR" ]; then
   du -sb "$DATA_DIR" > "$RUN_DIR/data-dir.txt" 2>/dev/null || true

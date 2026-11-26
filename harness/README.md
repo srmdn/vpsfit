@@ -25,7 +25,7 @@ the copy here is the one that evolves with the harness.
 ```bash
 go run . run \
   -host 203.0.113.10 \
-  -key ~/.ssh/vpsfit_calib_ed25519 \
+  -key ~/.ssh/id_ed25519 \
   -app uptime-kuma \
   -run-id 2026-11-27-uptime-kuma-1gb \
   -tier 1gb \
@@ -65,7 +65,10 @@ unchanged so every number can be audited.
 
 ## Scope
 
-- Supported apps today: `uptime-kuma`, `nginx`.
+- Supported apps today: `uptime-kuma`, `nginx`, `linkding`.
+- `linkding` runs in its documented representative state: 1,000 REST-API-seeded
+  bookmarks across 8 tags, 10% archived, 20% unread, seeded with request
+  scraping disabled so the fixture makes no outbound HTTP calls.
 - The 2 GB and 4 GB tiers need a host large enough for the cgroup limit to bind.
 - A real 1 GB VPS run is a separate stage; the harness does not distinguish it
   from a lab run beyond `-plan` and `-provider`.
