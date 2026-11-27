@@ -21,7 +21,7 @@ apps:
   - id: forgejo
     name: Forgejo
     image: codeberg.org/forgejo/forgejo
-    depends_on: [postgres]
+    depends_on: []  # measured in SQLite mode
   - id: umami
     name: Umami
     image: ghcr.io/umami-software/umami
