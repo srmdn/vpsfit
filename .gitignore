@@ -4,3 +4,4 @@ dist/
 tmp/
 *.tmp
 .local/
+__pycache__/
