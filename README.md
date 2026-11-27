@@ -50,3 +50,14 @@ larger host answers "how much memory", not "survives a 1 GB VPS".
 
 There is still no published dataset and no page. `data/` stays empty until a
 validated slice exists.
+
+## License
+
+- Source code and repository metadata are licensed under the MIT License. See
+  [LICENSE](LICENSE).
+- The dataset under `data/` is licensed under the Creative Commons Attribution
+  4.0 International License (CC BY 4.0). See [data/LICENSE](data/LICENSE).
+
+If you reuse the dataset, attribute it to this repository and link back to
+<https://github.com/srmdn/vpsfit>.
+
