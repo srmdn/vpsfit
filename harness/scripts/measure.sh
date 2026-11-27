@@ -90,10 +90,10 @@ cp "$CG/memory.stat" "$RUN_DIR/memory.stat.final" 2>/dev/null || true
 # known fixture database rather than only Uptime Kuma.
 if [ -n "$DATA_DIR" ]; then
   : > "$RUN_DIR/wal-checkpoint.txt"
-  for db in kuma.db db.sqlite3; do
+  for db in kuma.db db.sqlite3 gitea/gitea.db; do
     if [ -f "$DATA_DIR/$db" ]; then
       echo "== $db" >> "$RUN_DIR/wal-checkpoint.txt"
-      sqlite3 "$DATA_DIR/$db" 'PRAGMA wal_checkpoint(TRUNCATE);' >> "$RUN_DIR/wal-checkpoint.txt" 2>&1 || true
+      sqlite3 "$DATA_DIR/$db" 'PRAGMA busy_timeout=5000; PRAGMA wal_checkpoint(TRUNCATE);' >> "$RUN_DIR/wal-checkpoint.txt" 2>&1 || true
     fi
   done
 fi

@@ -23,7 +23,7 @@ import (
 	"time"
 )
 
-const harnessVersion = "0.2.0"
+const harnessVersion = "0.3.0"
 
 //go:embed scripts
 var scriptsFS embed.FS
