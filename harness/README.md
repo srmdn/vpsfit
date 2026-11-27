@@ -65,10 +65,13 @@ unchanged so every number can be audited.
 
 ## Scope
 
-- Supported apps today: `uptime-kuma`, `nginx`, `linkding`.
+- Supported apps today: `uptime-kuma`, `nginx`, `linkding`, `vaultwarden`.
 - `linkding` runs in its documented representative state: 1,000 REST-API-seeded
   bookmarks across 8 tags, 10% archived, 20% unread, seeded with request
   scraping disabled so the fixture makes no outbound HTTP calls.
+- `vaultwarden` runs in SQLite mode with 3 users, 50 items each (logins, notes,
+  cards, identities) and one 1 MiB attachment per user. Accounts and ciphers are
+  seeded through the REST API; the fixture makes no outbound HTTP calls.
 - The 2 GB and 4 GB tiers need a host large enough for the cgroup limit to bind.
 - A real 1 GB VPS run is a separate stage; the harness does not distinguish it
   from a lab run beyond `-plan` and `-provider`.

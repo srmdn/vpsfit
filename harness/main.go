@@ -76,6 +76,18 @@ var apps = map[string]appSpec{
 		Soak:      5 * time.Minute,
 		Idle:      5 * time.Minute,
 	},
+	// Version comes from the image tag.
+	"vaultwarden": {
+		ID:        "vaultwarden",
+		Name:      "Vaultwarden",
+		Image:     "vaultwarden/server:1.37.5",
+		Port:      8080,
+		Container: "vpsfit-vw",
+		Fixture:   "vaultwarden.sh",
+		DataDir:   "/opt/vpsfit/data/vaultwarden",
+		Soak:      5 * time.Minute,
+		Idle:      5 * time.Minute,
+	},
 }
 
 func main() {
