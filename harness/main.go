@@ -88,6 +88,18 @@ var apps = map[string]appSpec{
 		Soak:      5 * time.Minute,
 		Idle:      5 * time.Minute,
 	},
+	// Version comes from the image tag.
+	"forgejo": {
+		ID:        "forgejo",
+		Name:      "Forgejo",
+		Image:     "codeberg.org/forgejo/forgejo:17.0.2",
+		Port:      3000,
+		Container: "vpsfit-forgejo",
+		Fixture:   "forgejo.sh",
+		DataDir:   "/opt/vpsfit/data/forgejo",
+		Soak:      5 * time.Minute,
+		Idle:      5 * time.Minute,
+	},
 }
 
 func main() {
