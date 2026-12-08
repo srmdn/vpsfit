@@ -2,6 +2,7 @@
 node_modules/
 dist/
 tmp/
+data/raw/
 *.tmp
 .local/
 __pycache__/
